@@ -2,6 +2,8 @@
 
 A 2.4M-parameter neural network that *is* a game of Pong. It draws each next frame from the last four frames and the key you press. After the first four frames, no game code runs.
 
+**[Play it in your browser](https://rkparikh77.github.io/neural-pong/)**: the model runs client-side with ONNX Runtime Web, next to the real game on the same key presses.
+
 ![Real game, best model, and a weaker model driven by the same key presses](results/dream.gif)
 
 Left: the real game. Middle (green): the network's dream of it, fed the same key presses. Right (red): a weaker training variant that drifts away.
@@ -55,6 +57,8 @@ pip install -r requirements.txt
 
 python play.py                    # play inside the network: W/S or arrow keys, R to reset, Q to quit
 ```
+
+The browser demo is in `web/`. `python export_onnx.py` converts the checkpoint to ONNX (9.6 MB) and checks it frame by frame against PyTorch (0 of 497 test frames differ). Serve it with `python -m http.server --directory web`. In the browser the model takes about 20 ms per frame on WebAssembly.
 
 A trained checkpoint (`ckpt/noise.pt`) is included, and the model runs at about 5 ms per frame on a laptop CPU. To reproduce everything:
 
