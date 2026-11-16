@@ -1,0 +1,32 @@
+{
+  "teacher": {
+    "params_M": 2.4,
+    "one_step_pixel_perfect": 0.9991,
+    "sync_median": 1972.0,
+    "sync_mean": 1870.5,
+    "sync_min": 25,
+    "frac_full_horizon": 0.45,
+    "n_rollouts": 100,
+    "horizon": 2900
+  },
+  "noise": {
+    "params_M": 2.4,
+    "one_step_pixel_perfect": 0.9998,
+    "sync_median": 2900.0,
+    "sync_mean": 2387.9,
+    "sync_min": 156,
+    "frac_full_horizon": 0.69,
+    "n_rollouts": 100,
+    "horizon": 2900
+  },
+  "selfforce": {
+    "params_M": 2.4,
+    "one_step_pixel_perfect": 0.9971,
+    "sync_median": 1739.5,
+    "sync_mean": 1678.8,
+    "sync_min": 78,
+    "frac_full_horizon": 0.39,
+    "n_rollouts": 100,
+    "horizon": 2900
+  }
+}
