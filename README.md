@@ -1,4 +1,6 @@
-# neural-pong
+# neural-pong: Neural Pong: An Interactive Neural World Model (Neural Game Engine)
+
+**An action-conditioned neural network that replaces the game engine: a 2.4M-parameter U-Net generates every next frame of Pong from past frames and player input, with autoregressive rollouts running in real time in the browser.**
 
 A 2.4M-parameter neural network that *is* a game of Pong. It draws each next frame from the last four frames and the key you press. After the first four frames, no game code runs.
 
@@ -9,6 +11,12 @@ A 2.4M-parameter neural network that *is* a game of Pong. It draws each next fra
 Left: the real game. Middle (green): the network's dream of it, fed the same key presses. Right (red): a weaker training variant that drifts away.
 
 The best model stays in step with the real game for all 2,900 frames (97 seconds at 30 fps) in 69 of 100 test games, and predicts a single next frame pixel-perfectly 99.98% of the time.
+
+## Highlights
+
+- **Long-horizon stability:** stays in sync with the real game for all 2,900 frames (97 s) in 69 of 100 unseen games; 99.98% of single next frames pixel-perfect.
+- **Fighting autoregressive drift:** compares plain teacher forcing, noise augmentation and self-forcing training.
+- **Interactive demo:** exported to ONNX and run client-side with ONNX Runtime Web, side by side with the real game.
 
 ## Results
 
